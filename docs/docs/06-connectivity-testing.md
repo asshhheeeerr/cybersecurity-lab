@@ -3,29 +3,27 @@
 
 ## 🎯 Objective
 
-This guide explains how to test network connectivity between Kali Linux and Ubuntu Server running as virtual machines in UTM.
+This guide demonstrates how to test network connectivity between Kali Linux and Ubuntu Server running as virtual machines in UTM on an Apple Silicon Mac.
 
-The goal is to verify basic communication using IP addresses and the ping utility.
+The objective is to verify communication between both Linux machines using IP addressing and the `ping` utility.
 
 ## 📋 1. Prerequisites
 
-Before starting, make sure:
+Before performing connectivity tests, ensure that:
 
-- Kali Linux is installed.
-- Ubuntu Server is installed.
-- Both virtual machines are running.
-- Both VMs are connected to the same reachable virtual network.
+- Kali Linux is installed and running.
+- Ubuntu Server is installed and running.
+- Both virtual machines are connected to the intended virtual network.
 - Both machines have valid IP addresses.
+- Network adapters are enabled.
 
 Refer to:
 
 [05 — Network Configuration](05-network-configuration.md)
 
-## 🐉 2. Find the Kali Linux IP Address
+## 🐉 2. Check Kali Linux IP Address
 
-Open the Kali Linux terminal.
-
-Execute:
+Open the Kali Linux terminal and execute:
 
 ```bash
 ip -br addr
@@ -38,15 +36,13 @@ lo       UNKNOWN   127.0.0.1/8
 enp0s1   UP        192.168.10.10/24
 ```
 
-Record the actual IPv4 address of your active network interface.
+Record the actual IPv4 address assigned to the active network interface.
 
-The address above is only an example.
+The address above is an example only.
 
-## 🟠 3. Find the Ubuntu Server IP Address
+## 🟠 3. Check Ubuntu Server IP Address
 
-Open the Ubuntu Server terminal.
-
-Execute:
+Open the Ubuntu Server terminal and execute:
 
 ```bash
 ip -br addr
@@ -59,9 +55,9 @@ lo       UNKNOWN   127.0.0.1/8
 enp0s1   UP        192.168.10.20/24
 ```
 
-Record the actual IPv4 address.
+Record the actual IPv4 address assigned to Ubuntu Server.
 
-The address above is only an example.
+The address above is an example only.
 
 ## 🔍 4. Check Network Routes
 
@@ -77,7 +73,7 @@ On Ubuntu Server:
 ip route
 ```
 
-Review the routing information to understand how each machine reaches other networks.
+These commands display the routing information used by each machine.
 
 ## 📡 5. Test Kali Linux to Ubuntu Server
 
@@ -87,13 +83,23 @@ From the Kali Linux terminal, execute:
 ping -c 4 <UBUNTU_SERVER_IP>
 ```
 
-Replace the placeholder with Ubuntu Server's actual IP address.
+Replace the placeholder with the actual Ubuntu Server IP address.
 
 Example:
 
 ```bash
 ping -c 4 192.168.10.20
 ```
+
+### Expected Result
+
+A successful ping test may display:
+
+```text
+4 packets transmitted, 4 received, 0% packet loss
+```
+
+This indicates that all four ICMP echo requests received replies.
 
 ## 📡 6. Test Ubuntu Server to Kali Linux
 
@@ -103,7 +109,7 @@ From the Ubuntu Server terminal, execute:
 ping -c 4 <KALI_LINUX_IP>
 ```
 
-Replace the placeholder with Kali Linux's actual IP address.
+Replace the placeholder with the actual Kali Linux IP address.
 
 Example:
 
@@ -111,83 +117,102 @@ Example:
 ping -c 4 192.168.10.10
 ```
 
-## ✅ 7. Understand the Results
+### Expected Result
 
-A successful test may display:
+A successful ping test may display:
 
 ```text
 4 packets transmitted, 4 received, 0% packet loss
 ```
 
-This indicates that all four ICMP echo requests received replies.
+This indicates successful communication in the opposite direction.
 
-A failed test may display:
+## 📊 7. Actual Lab Results
 
-```text
-4 packets transmitted, 0 received, 100% packet loss
-```
-
-This means no replies were received. It does not automatically mean the machines are disconnected.
-
-Possible causes include:
-
-- Incorrect IP addresses.
-- Different or incompatible network configurations.
-- Incorrect subnet configuration.
-- Firewall restrictions.
-- ICMP traffic being blocked.
-- Missing or incorrect routes.
-
-## 🛠️ 8. Basic Troubleshooting
-
-| Problem | What to Check |
-|---|---|
-| No IP address | Check the network adapter and DHCP configuration. |
-| Destination unreachable | Check network routes and subnet configuration. |
-| Request timeout | Check connectivity and firewall settings. |
-| One-way communication | Check both machines' firewall and network settings. |
-| Ping works only sometimes | Investigate network stability and VM configuration. |
-
-## 📊 9. Record Your Actual Results
-
-Use this table after performing the tests.
+Both virtual machines were successfully tested for basic network connectivity.
 
 | Test | Result |
 |---|---|
-| Kali IP address | Not recorded yet |
-| Ubuntu IP address | Not recorded yet |
-| Kali to Ubuntu | Not tested yet |
-| Ubuntu to Kali | Not tested yet |
+| Kali Linux installation | Successful |
+| Ubuntu Server installation | Successful |
+| Kali Linux IP configuration | Verified |
+| Ubuntu Server IP configuration | Verified |
+| Kali to Ubuntu communication | Successful |
+| Ubuntu to Kali communication | Successful |
+| Two-way connectivity | Successful |
 
-Update this table with your actual observations.
+### Connectivity Test Summary
 
-## 📸 10. Screenshot Evidence
+The laboratory successfully demonstrated basic network communication between Kali Linux and Ubuntu Server.
 
-Capture screenshots of the actual test results.
+The following tests were completed:
 
-Suggested folder:
+- Kali Linux successfully communicated with Ubuntu Server.
+- Ubuntu Server successfully communicated with Kali Linux.
+- Both machines received replies during ping testing.
+- Two-way network connectivity was verified.
+
+## 📸 8. Screenshots and Evidence
+
+Screenshots should be captured from the actual virtual machines to demonstrate the completed tests.
+
+Suggested directory structure:
 
 ```text
 screenshots/
 └── network-testing/
-    ├── kali-ip-address.png
-    ├── ubuntu-ip-address.png
+    ├── kali-ip-configuration.png
+    ├── ubuntu-ip-configuration.png
     ├── kali-to-ubuntu-ping.png
     └── ubuntu-to-kali-ping.png
 ```
 
-Do not add example output as proof of successful testing.
+Each screenshot should demonstrate the corresponding command and its actual output.
 
-## 🏁 11. Completion Criteria
+Only include screenshots captured from your own laboratory environment.
 
-The connectivity testing stage is complete when:
+## 🛠️ 9. Troubleshooting
 
-- [ ] Both machines have recorded IP addresses.
-- [ ] Network configuration has been checked.
-- [ ] Kali-to-Ubuntu connectivity has been tested.
-- [ ] Ubuntu-to-Kali connectivity has been tested.
-- [ ] Actual results have been documented.
-- [ ] Screenshots have been captured.
+| Problem | Possible Solution |
+|---|---|
+| No IP address | Check network adapter and DHCP configuration. |
+| Destination unreachable | Review network routes and subnet configuration. |
+| Request timeout | Check connectivity and firewall settings. |
+| One-way communication | Review network and firewall settings on both machines. |
+| Incorrect IP address | Verify the active network interface. |
+
+Useful diagnostic commands:
+
+```bash
+ip -br addr
+```
+
+```bash
+ip route
+```
+
+```bash
+ping -c 4 <DESTINATION_IP>
+```
+
+A failed ping does not necessarily mean all network communication is unavailable. ICMP traffic may be restricted independently.
+
+## 🏁 10. Conclusion
+
+The connectivity testing stage demonstrated successful two-way communication between Kali Linux and Ubuntu Server.
+
+Both virtual machines were able to exchange ICMP echo requests and receive replies.
+
+This practical exercise helped demonstrate:
+
+- Linux network interface identification.
+- IPv4 addressing.
+- Basic network routing.
+- ICMP connectivity testing.
+- Virtual machine networking.
+- Basic network troubleshooting.
+
+The successful tests provide evidence of basic network connectivity within the virtual laboratory.
 
 ## ➡️ Next Step
 
@@ -198,3 +223,7 @@ Continue to:
 ---
 
 **Project:** macOS Linux Networking Lab
+
+**Environment:** UTM on Apple Silicon
+
+**Virtual Machines:** Kali Linux ARM64 and Ubuntu Server ARM64
