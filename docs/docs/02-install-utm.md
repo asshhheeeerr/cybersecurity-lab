@@ -1,76 +1,96 @@
-02 — Installing UTM on macOS
-Introduction
 
-UTM is a virtualization application for macOS that allows you to create and run virtual machines.
+# 02 — Installing UTM on macOS
 
-In this project, UTM will be used to run Kali Linux and Ubuntu Server on an Apple Silicon Mac.
+## 🎯 Objective
 
-1. Download UTM
+This guide explains how to download, install, and prepare UTM for running Kali Linux and Ubuntu Server virtual machines on an Apple Silicon Mac.
 
-Visit:
+## 🖥️ 1. What is UTM?
 
-https://mac.getutm.app/
+UTM is a virtualization application for macOS that allows users to run different operating systems inside virtual machines.
 
-Download the macOS version and install the application.
+It supports Apple's Virtualization framework and QEMU.
 
-Alternatively, if you use Homebrew:
+Official website: https://mac.getutm.app/
 
-bash
-brew install --cask utm
-2. Launch UTM
-Open UTM from Applications.
-Allow any required macOS permissions.
-Familiarize yourself with the main interface.
-Click the + button to create a virtual machine.
-3. Understand the Virtualization Options
+Documentation: https://docs.getutm.app/
 
-UTM provides different ways to run virtual machines.
+## 📥 2. Download UTM
 
-For this project, use:
+1. Open https://mac.getutm.app/
+2. Select the download option.
+3. Download the macOS version.
+4. Wait for the download to finish.
 
-Virtualize → Linux
+You can also obtain UTM through the Mac App Store.
 
-Virtualization uses the host processor architecture and is the preferred approach for ARM64 Linux guests on Apple Silicon.
+## 🛠️ 3. Install UTM
 
-Avoid selecting Emulate for these ARM64 guests unless you have a specific reason.
+1. Locate the downloaded UTM installer.
+2. Open the downloaded file.
+3. Follow the installation instructions.
+4. Move UTM into the Applications folder if required.
+5. Open UTM from Applications.
 
-4. Network Configuration
+If macOS asks for confirmation, verify that you downloaded UTM from its official source before allowing it to open.
 
-UTM offers different networking modes depending on its backend and your macOS version.
+## 🚀 4. Launch UTM
 
-For the primary lab:
+After installation:
 
-Use NAT Network on macOS 26 or later when both VMs need internet and VM-to-VM connectivity.
-Use Host Only on macOS 26 or later when you want an isolated lab.
-For older supported macOS versions, use a QEMU backend with a shared Host Only network if available.
+1. Open UTM.
+2. Wait for the application to load.
+3. Familiarize yourself with the main interface.
+4. Locate the option to create a new virtual machine.
 
-Both VMs must be attached to the same network.
+Do not create the Linux virtual machines yet. That will be covered in the next guides.
 
-Do not assume that two separate emulated VLANs can communicate.
+## ⚙️ 5. Understand the Virtualization Options
 
-5. Resource Allocation
+UTM supports two main virtualization approaches.
 
-Suggested starting configurations:
+### Apple Virtualization
 
-Resource	Kali Linux	Ubuntu Server
-RAM	4 GB	2 GB
-CPU cores	2	2
-Storage	25 GB	15 GB
+- Uses Apple's native virtualization framework.
+- Supports compatible guest operating systems.
+- Provides native virtualization on Apple Silicon.
 
-These are suggested allocations, not strict requirements. Reduce them if your Mac has limited resources.
+### QEMU
 
-6. Save Your Configuration
+- Provides emulation and virtualization options.
+- Supports additional machine configurations.
+- Can be useful when a guest configuration is not supported by Apple's Virtualization framework.
 
-After configuring a VM:
+For this laboratory, use ARM64 guest operating systems and select a compatible virtualization configuration.
 
-Review the summary.
-Give the machine a recognizable name.
-Save the virtual machine.
-Confirm that it appears in the UTM library.
+## 📸 6. Screenshot Evidence
 
-Repeat the process for the second VM.
+Save a screenshot of the actual UTM application after installation.
 
-Next:
+Suggested location:
 
-03 — Install Kali Linux
-04 — Install Ubuntu Server
+```text
+screenshots/
+└── utm/
+    └── utm-installed.png
+```
+
+Only add the screenshot after capturing it from your own Mac.
+
+## ✅ 7. Installation Checklist
+
+- [ ] UTM downloaded from the official website or Mac App Store.
+- [ ] UTM successfully installed.
+- [ ] UTM opens without errors.
+- [ ] UTM main interface is visible.
+- [ ] Screenshot captured.
+
+## ➡️ Next Step
+
+Continue to:
+
+[03 — Install Kali Linux](03-install-kali-linux.md)
+
+---
+
+**Project:** macOS Linux Networking Lab
