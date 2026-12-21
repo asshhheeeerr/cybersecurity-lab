@@ -1,98 +1,143 @@
-03 — Installing Kali Linux on Apple Silicon
-Introduction
 
-Kali Linux is a Debian-based Linux distribution used for cybersecurity education, security testing, and networking.
+# 03 — Installing Kali Linux on UTM
 
-In this lab, Kali will act as one of our virtual machines.
+## 🎯 Objective
 
-1. Download Kali Linux ARM64
+This guide explains how to create and install a Kali Linux ARM64 virtual machine using UTM on an Apple Silicon Mac.
 
-Visit:
+## 📥 1. Download Kali Linux
 
-https://www.kali.org/get-kali/
+1. Visit https://www.kali.org/get-kali/
+2. Find the ARM64 installation images.
+3. Select an appropriate ARM64 installer image.
+4. Download the image.
+5. Keep the downloaded file in your Linux lab folder.
 
-Download an appropriate ARM64 installation image for UTM.
+Important: Select ARM64 / AArch64, not AMD64 / x86_64.
 
-Check the official Kali UTM installation guide:
+## 🖥️ 2. Create a New Virtual Machine
 
-https://www.kali.org/docs/virtualization/install-utm-guest-vm/
+1. Open UTM.
+2. Click the + button.
+3. Select Virtualize.
+4. Select Linux.
+5. Choose the option to boot from an ISO image.
+6. Browse and select your downloaded Kali ARM64 ISO.
+7. Continue to the hardware configuration.
 
-2. Create the Kali Virtual Machine
-Open UTM.
-Click the + button.
-Select Virtualize.
-Select Other if following the official Kali UTM installation procedure.
-Select the downloaded ARM64 installer ISO.
-Configure RAM and CPU resources.
-Configure virtual disk storage.
-Name the VM Kali-Linux.
-Save the configuration.
-3. Start the Installation
+The exact options may vary with your UTM version.
 
-Start the virtual machine and follow the installer.
+## ⚙️ 3. Configure Virtual Machine Resources
 
-The official Kali UTM instructions document a console-only installation workaround for affected UTM configurations.
+Suggested starting configuration:
 
-If you encounter a blank display:
+| Component | Suggested Allocation |
+|---|---|
+| Architecture | ARM64 / AArch64 |
+| CPU Cores | 2 |
+| RAM | 4096 MB |
+| Storage | 30 GB |
+| Boot Image | Kali Linux ARM64 ISO |
 
-Open VM settings.
-Follow the Serial device installation workaround in the official Kali UTM guide.
-Complete the installation.
-Remove the temporary serial device when instructed.
-Configure the display according to the official guide.
+These are starting recommendations, not mandatory requirements. Adjust them according to your Mac's available resources.
 
-The exact workaround can depend on the UTM version, so check the current Kali documentation.
+## 💾 4. Configure Storage
 
-4. Complete Initial Setup
+1. Create a virtual drive when prompted.
+2. Allocate sufficient storage.
+3. Use the default supported drive configuration unless you have a specific requirement.
+4. Save the virtual machine.
+
+## 🌐 5. Configure Networking
+
+For the initial installation, use a supported UTM network configuration that provides internet access if required.
+
+You can configure the final shared laboratory network later in:
+
+[05 — Network Configuration](05-network-configuration.md)
+
+Do not assume that the default adapter configuration provides the final VM-to-VM network.
+
+## 🚀 6. Install Kali Linux
+
+1. Select the Kali virtual machine in UTM.
+2. Click Play.
+3. Wait for the installer to load.
+4. Select Graphical Install if available.
+5. Choose your language.
+6. Select your location and keyboard layout.
+7. Configure your hostname and user account.
+8. Follow the partitioning instructions.
+9. Review the installation summary.
+10. Start the installation.
+11. Wait for installation to finish.
+12. Restart the virtual machine when prompted.
+
+Follow the installer prompts carefully.
+
+## 🔑 7. First Login
 
 After installation:
 
-Log in using your configured account.
-Open the terminal.
-Update the package lists.
-bash
-sudo apt update
-
-
-Upgrade installed packages:
-
-bash
-sudo apt full-upgrade -y
-
-
-Restart if required:
-
-bash
-sudo reboot
-5. Verify Architecture
+1. Start the Kali virtual machine.
+2. Log in using the account created during installation.
+3. Open the terminal.
 
 Run:
 
-bash
+```bash
 uname -m
+```
 
+Expected architecture:
 
-Expected output:
-
-text
+```text
 aarch64
-6. Verify Network Interface
+```
 
-Run:
+This confirms the guest is running an ARM64 architecture kernel.
 
-bash
-ip -br addr
+## 🔄 8. Update Kali Linux
 
+If internet access is configured, open the terminal and run:
 
-Identify the active network interface and its IP address.
+```bash
+sudo apt update
+```
 
-Record the address for the connectivity testing stage.
+Review the output and resolve any repository or connectivity errors before proceeding.
 
-Completion Checklist
-Kali Linux installed.
-System boots successfully.
-ARM64 architecture verified.
-Initial updates completed.
-Network interface identified.
+## 📸 9. Screenshot Evidence
 
-Next: 04 — Install Ubuntu Server
+Capture screenshots of your actual installation.
+
+Suggested folder:
+
+```text
+screenshots/
+└── kali-linux/
+    ├── kali-vm-configuration.png
+    ├── kali-installation.png
+    └── kali-terminal.png
+```
+
+## ✅ 10. Installation Checklist
+
+- [ ] Kali ARM64 image downloaded.
+- [ ] UTM virtual machine created.
+- [ ] CPU and RAM configured.
+- [ ] Virtual storage created.
+- [ ] Kali Linux installation completed.
+- [ ] First login successful.
+- [ ] ARM64 architecture verified.
+- [ ] Screenshot evidence captured.
+
+## ➡️ Next Step
+
+Continue to:
+
+[04 — Install Ubuntu Server](04-install-ubuntu-server.md)
+
+---
+
+**Project:** macOS Linux Networking Lab
