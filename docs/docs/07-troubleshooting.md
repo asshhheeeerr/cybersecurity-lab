@@ -1,111 +1,253 @@
-07 — Troubleshooting
 
-This guide covers common issues when running Kali Linux and Ubuntu Server on UTM with Apple Silicon.
+# 07 — Troubleshooting Guide
 
-1. Virtual Machine Has No Network Connection
+## 🎯 Objective
 
-Possible causes:
+This guide explains how to identify and troubleshoot common problems when running Kali Linux and Ubuntu Server virtual machines using UTM.
 
-Network adapter is disabled.
-Incorrect UTM network mode.
-DHCP is unavailable.
-Network interface is not active.
+## 1. UTM Virtual Machine Will Not Start
 
-Check:
+### Possible Causes
 
-bash
+- Incorrect virtual machine configuration.
+- Insufficient available RAM.
+- Corrupted installation image.
+- Unsupported virtualization configuration.
+- Insufficient storage.
+
+### Things to Check
+
+1. Verify that your Mac has sufficient available memory.
+2. Check the VM's CPU and RAM allocation.
+3. Confirm that the operating system image is ARM64-compatible.
+4. Check available storage.
+5. Review any error message displayed by UTM.
+
+## 2. Linux Installation Fails
+
+### Possible Causes
+
+- Incorrect ISO architecture.
+- Incomplete download.
+- Corrupted installation image.
+- Incorrect virtual machine configuration.
+
+### Things to Check
+
+1. Verify that the ISO is ARM64 / AArch64.
+2. Download the image again from the official source if necessary.
+3. Verify its checksum against the official published checksum.
+4. Check the UTM virtual machine configuration.
+5. Restart the installation if required.
+
+## 3. Virtual Machine Has No IP Address
+
+### Check the Network Interface
+
+Run:
+
+```bash
 ip -br addr
+```
 
+Check whether the network interface is present and active.
 
-Verify that the virtual network adapter is enabled in UTM.
+### Check Network Configuration
 
-2. Kali Linux Cannot Reach Ubuntu Server
+Run:
 
-Possible causes:
+```bash
+ip link
+```
 
-Both machines are attached to different virtual networks.
-IP addresses belong to different subnets.
-Firewall blocks ICMP traffic.
-One machine has an incorrect network configuration.
+If the interface is down, investigate why before changing its state.
 
-Check the addresses:
+### Possible Causes
 
-bash
-ip addr
+- Network adapter disabled in UTM.
+- DHCP unavailable.
+- Incorrect network configuration.
+- Network service problems.
 
+## 4. Kali Linux Cannot Communicate with Ubuntu
 
-Confirm that both machines are attached to the same UTM network.
+### Things to Check
 
-3. No IP Address Assigned
+1. Verify that both VMs are running.
+2. Check their UTM network adapter configurations.
+3. Confirm that both VMs are connected to the same reachable virtual network.
+4. Compare their IP addresses and subnet masks.
+5. Check the routing tables.
+6. Review firewall rules.
 
-Check the interface:
+Useful command:
 
-bash
-ip -br addr
-
-
-If the interface does not have an IPv4 address, investigate DHCP availability and the selected UTM network mode.
-
-Host Only configurations may require manual IP configuration depending on the backend and network setup.
-
-4. Ping Fails
-
-Check the destination address:
-
-bash
+```bash
 ip route
+```
 
+## 5. Ping Is Not Working
 
-Test the network interface and verify the firewall configuration on both guests.
+### Possible Causes
 
-Remember that ICMP traffic can be blocked even when other network services are available.
+- Incorrect destination IP address.
+- Network configuration mismatch.
+- Firewall restrictions.
+- ICMP traffic blocked.
+- Missing network routes.
 
-5. Ubuntu Server Does Not Accept SSH Connections
+### Things to Check
 
-Check whether SSH is installed:
+Verify the destination address:
 
-bash
-sudo apt install openssh-server
+```bash
+ip -br addr
+```
 
+Check routes:
 
-Check the service:
+```bash
+ip route
+```
 
-bash
+Test again using the actual destination IP:
+
+```bash
+ping -c 4 <DESTINATION_IP>
+```
+
+Remember that a failed ping alone does not prove that every form of network communication is unavailable.
+
+## 6. Internet Is Not Working Inside a VM
+
+### Possible Causes
+
+- Incorrect UTM network mode.
+- DHCP failure.
+- DNS configuration problem.
+- Host internet connectivity issue.
+
+### Things to Check
+
+Check the IP configuration:
+
+```bash
+ip -br addr
+```
+
+Check routing:
+
+```bash
+ip route
+```
+
+Check DNS configuration:
+
+```bash
+resolvectl status
+```
+
+Check whether an external IP address is reachable:
+
+```bash
+ping -c 4 1.1.1.1
+```
+
+If an external IP responds but domain names do not resolve, investigate DNS configuration.
+
+## 7. SSH Connection Is Not Working
+
+### On Ubuntu Server
+
+Check SSH service status:
+
+```bash
 sudo systemctl status ssh
+```
 
+If the SSH server package is not installed and SSH is required, install it:
 
-Check whether the service is listening:
+```bash
+sudo apt install openssh-server
+```
 
-bash
-sudo ss -lntp
-6. Kali Linux Boots to a Blank Screen
+Enable and start the service:
 
-Some Kali and UTM configurations may require a different display or temporary serial-console installation procedure.
+```bash
+sudo systemctl enable --now ssh
+```
 
-Follow the official instructions:
+Check whether SSH is listening:
 
-https://www.kali.org/docs/virtualization/install-utm-guest-vm/
+```bash
+sudo ss -tlnp
+```
 
-7. Virtual Machine Installation Fails
+Only enable SSH when needed and use appropriate authentication and firewall settings.
 
-Verify:
+## 8. Low Virtual Machine Performance
 
-Correct ARM64 installer image.
-Correct virtualization mode.
-Sufficient memory.
-Sufficient virtual disk space.
-Valid downloaded installation image.
-8. Useful Diagnostic Commands
-Command	Purpose
-uname -m	Check architecture
-ip -br addr	Display network interfaces
-ip route	Display routing table
-ping	Test ICMP connectivity
-ss -lntp	Display listening TCP sockets
-systemctl status ssh	Check SSH service
-sudo apt update	Refresh Ubuntu/Kali package lists
-Final Note
+### Possible Causes
 
-When troubleshooting, change one configuration at a time and test again.
+- Insufficient host RAM.
+- Too many allocated CPU cores.
+- Limited available storage.
+- Multiple resource-intensive applications running.
 
-This makes it easier to identify the actual cause of a problem.
+### Things to Check
+
+1. Review VM resource allocation.
+2. Close unnecessary applications on macOS.
+3. Check available host storage.
+4. Avoid allocating more RAM than your Mac can comfortably provide.
+
+## 9. General Troubleshooting Checklist
+
+- [ ] UTM opens correctly.
+- [ ] Both virtual machines start.
+- [ ] Both operating systems boot successfully.
+- [ ] Both network adapters are enabled.
+- [ ] Both machines have valid IP addresses.
+- [ ] Both machines use a compatible virtual network.
+- [ ] Network routes have been checked.
+- [ ] Firewall settings have been reviewed.
+- [ ] Connectivity tests have been performed.
+
+## 10. Reporting a Problem
+
+When documenting a problem, include:
+
+- Operating system and version.
+- UTM version.
+- Virtualization backend.
+- Network mode.
+- Relevant error message.
+- Commands executed.
+- Actual command output.
+- Steps taken to investigate the issue.
+
+Never publish passwords, private keys, or sensitive information.
+
+## 📸 Screenshot Evidence
+
+Suggested screenshot structure:
+
+```text
+screenshots/
+└── troubleshooting/
+    ├── vm-error.png
+    ├── network-interface-check.png
+    └── troubleshooting-results.png
+```
+
+Only include screenshots of actual issues and solutions encountered during your lab work.
+
+## 🏁 Conclusion
+
+Troubleshooting is an important part of learning Linux administration and networking.
+
+By understanding virtual machine configuration, IP addressing, routing, DNS, and firewall behavior, you can systematically investigate problems in your laboratory.
+
+---
+
+**Project:** macOS Linux Networking Lab
