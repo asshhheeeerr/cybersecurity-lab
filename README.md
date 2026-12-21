@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <b>A practical, beginner-friendly guide to Linux virtualization and networking on Apple Silicon Macs.</b>
+  <b>A hands-on project exploring Linux virtualization, network configuration, and connectivity testing on Apple Silicon Macs.</b>
 </p>
 
 <p align="center">
@@ -21,6 +21,7 @@
   <a href="#lab-architecture">Architecture</a> •
   <a href="#installation">Installation</a> •
   <a href="#networking">Networking</a> •
+  <a href="#testing">Testing</a> •
   <a href="#references">References</a>
 </p>
 
@@ -31,21 +32,23 @@
 <p>Welcome to the <b>macOS Linux Networking Lab!</b></p>
 
 <p>
-This repository is a hands-on educational project that demonstrates how to install, configure, and connect two Linux virtual machines on an <b>Apple Silicon Mac (M1, M2, M3, M4 or M5)</b> using <b>UTM virtualization software</b>.
+This repository documents the process of building a small Linux networking laboratory using UTM virtualization software on an Apple Silicon Mac.
 </p>
 
 <p>The laboratory consists of two virtual machines:</p>
 
 <ul>
-  <li>🐉 <b>Kali Linux:</b> A Linux distribution used for learning networking, cybersecurity fundamentals, and connectivity testing.</li>
-  <li>🟠 <b>Ubuntu Server:</b> A lightweight Linux server environment used to learn server administration and network configuration.</li>
+  <li>🐉 <b>Kali Linux ARM64:</b> Used for learning Linux, networking fundamentals, and cybersecurity concepts.</li>
+  <li>🟠 <b>Ubuntu Server ARM64:</b> Used for learning Linux server administration and network configuration.</li>
 </ul>
 
 <p>
-The main objective is to establish communication between both virtual machines through a shared virtual network.
+The primary objective is to configure both virtual machines on a compatible virtual network and verify communication between them.
 </p>
 
-<p><b>No additional physical computers are required.</b> Both operating systems run inside your Mac.</p>
+<p>
+No additional physical computers are required. Both operating systems run as virtual machines on the same Mac.
+</p>
 
 <hr>
 
@@ -56,28 +59,28 @@ The main objective is to establish communication between both virtual machines t
 <ul>
   <li>Understand virtualization and ARM64 architecture.</li>
   <li>Install and configure UTM on macOS.</li>
-  <li>Download the correct Linux images for Apple Silicon.</li>
-  <li>Create a Kali Linux virtual machine.</li>
+  <li>Download compatible Linux installation images.</li>
+  <li>Create and configure a Kali Linux virtual machine.</li>
   <li>Install and configure Ubuntu Server.</li>
-  <li>Understand different virtual network modes.</li>
+  <li>Understand virtual networking concepts.</li>
   <li>Configure network interfaces and IP addresses.</li>
-  <li>Connect multiple Linux virtual machines.</li>
-  <li>Test communication using <code>ping</code>.</li>
-  <li>Understand basic IP addressing and subnetting.</li>
-  <li>Troubleshoot common networking problems.</li>
+  <li>Understand IPv4 addressing and subnetting.</li>
+  <li>Establish communication between Linux virtual machines.</li>
+  <li>Test connectivity using ping.</li>
+  <li>Troubleshoot basic networking problems.</li>
 </ul>
 
 <hr>
 
 <h2 id="lab-architecture">🏗️ Lab Architecture</h2>
 
-<p>The following diagram represents the virtual environment we aim to build.</p>
+<p>The following diagram represents the intended laboratory architecture. Actual network connectivity must be configured and tested before considering the lab operational.</p>
 
 ```mermaid
 flowchart TB
-    A["🍎 macOS Host<br/>Apple Silicon M1 / M2 / M3 / M4"]
+    A["🍎 macOS Host - Apple Silicon"]
     B["UTM Virtualization"]
-    C["Virtual Network"]
+    C["Shared Virtual Network"]
     D["🐉 Kali Linux ARM64"]
     E["🟠 Ubuntu Server ARM64"]
 
@@ -85,8 +88,7 @@ flowchart TB
     B --> C
     C --> D
     C --> E
-
-    D <-->|Network Communication| E
+    D <-->|Connectivity Testing| E
 
     style A fill:#222,color:#fff,stroke:#999
     style B fill:#1758A8,color:#fff
@@ -97,182 +99,132 @@ flowchart TB
 
 <h3>📡 Example Network Configuration</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Component</th>
-      <th align="left">Configuration</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td><b>Host Machine</b></td><td>macOS</td></tr>
-    <tr><td><b>Virtualization</b></td><td>UTM</td></tr>
-    <tr><td><b>Virtual Network</b></td><td>Linux-Lab</td></tr>
-    <tr><td><b>Kali Linux</b></td><td><code>192.168.10.10/24</code></td></tr>
-    <tr><td><b>Ubuntu Server</b></td><td><code>192.168.10.20/24</code></td></tr>
-    <tr><td><b>Network Subnet</b></td><td><code>192.168.10.0/24</code></td></tr>
-  </tbody>
-</table>
+<p>The following addresses are proposed examples for a private IPv4 laboratory network. They are not verified assignments from the actual virtual machines.</p>
+
+| Component | Example Configuration |
+|---|---|
+| Host Machine | macOS |
+| Virtualization | UTM |
+| Virtual Network | Lab Network |
+| Kali Linux | `192.168.10.10/24` |
+| Ubuntu Server | `192.168.10.20/24` |
+| Network Subnet | `192.168.10.0/24` |
 
 <blockquote>
-<b>Note:</b> These IP addresses are examples, not guaranteed UTM-assigned addresses. Verify your actual network configuration and subnet availability before assigning static addresses.
+<b>Important:</b> Before assigning static IP addresses, verify that the subnet does not conflict with an existing network and that the selected UTM network mode supports communication between both virtual machines.
 </blockquote>
 
 <hr>
 
-<h2>💻 System Requirements</h2>
+<h2 id="requirements">💻 System Requirements</h2>
 
-<p>Before starting the lab, make sure your Mac meets the following requirements.</p>
+<p>Recommended host configuration:</p>
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Requirement</th>
-      <th align="left">Recommended Configuration</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td><b>Host Machine</b></td><td>Apple Silicon Mac</td></tr>
-    <tr><td><b>Supported Processors</b></td><td>M1 / M2 / M3 / M4 /M5</td></tr>
-    <tr><td><b>Operating System</b></td><td>Compatible macOS version</td></tr>
-    <tr><td><b>Virtualization Software</b></td><td>UTM</td></tr>
-    <tr><td><b>Virtual Machine 01</b></td><td>Kali Linux ARM64</td></tr>
-    <tr><td><b>Virtual Machine 02</b></td><td>Ubuntu Server ARM64</td></tr>
-    <tr><td><b>RAM</b></td><td>8 GB minimum recommended</td></tr>
-    <tr><td><b>Preferred RAM</b></td><td>16 GB or more</td></tr>
-    <tr><td><b>Free Storage</b></td><td>40 GB or more recommended</td></tr>
-    <tr><td><b>Internet Connection</b></td><td>Required for downloads and updates</td></tr>
-  </tbody>
-</table>
+| Requirement | Configuration |
+|---|---|
+| Host Machine | Apple Silicon Mac |
+| Processor | M1 / M2 / M3 / M4 / M5 |
+| Operating System | macOS version compatible with selected UTM backend |
+| Virtualization Software | UTM |
+| Virtual Machine 01 | Kali Linux ARM64 |
+| Virtual Machine 02 | Ubuntu Server ARM64 |
+| RAM | 8 GB minimum recommended |
+| Preferred RAM | 16 GB or more |
+| Free Storage | 40 GB or more |
+| Internet | Required for downloads and updates |
 
 <blockquote>
-<b>Architecture Compatibility:</b> This project is specifically designed for Apple Silicon Macs. Use ARM64 / AArch64 operating system images instead of AMD64 / x86_64 images.
+<b>Architecture Compatibility:</b> Use ARM64 / AArch64 images for native virtualization on Apple Silicon. Verify image and UTM compatibility before installation.
 </blockquote>
 
 <hr>
 
-<h2>📥 Required Downloads</h2>
+<h2 id="downloads">📥 Required Downloads</h2>
 
-<p>Download all required software and operating systems from their official websites.</p>
+<p>Download software and operating system images from their official sources.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Software</th>
-      <th align="left">Official Download</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><b>UTM</b></td>
-      <td><a href="https://mac.getutm.app/">Download UTM</a></td>
-    </tr>
-    <tr>
-      <td><b>Kali Linux ARM64</b></td>
-      <td><a href="https://www.kali.org/get-kali/">Kali Linux Downloads</a></td>
-    </tr>
-    <tr>
-      <td><b>Ubuntu Server ARM64</b></td>
-      <td><a href="https://ubuntu.com/download/server/arm">Ubuntu Server Downloads</a></td>
-    </tr>
-  </tbody>
-</table>
+| Software | Official Download |
+|---|---|
+| UTM | [Download UTM](https://mac.getutm.app/) |
+| Kali Linux | [Kali Linux Downloads](https://www.kali.org/get-kali/) |
+| Ubuntu Server | [Ubuntu Server ARM64](https://ubuntu.com/download/server/arm) |
 
-<p><b>Important:</b> Make sure you download the correct ARM64 installation images for Apple Silicon.</p>
+<p><b>Important:</b> Select ARM64 / AArch64 images rather than AMD64 / x86_64 images when creating native Apple Silicon virtual machines.</p>
 
 <hr>
 
 <h2 id="installation">📚 Installation & Configuration Guide</h2>
 
-<p>This repository is divided into individual documentation files to make the installation process easier to understand.</p>
+<p>Follow the documentation in numerical order.</p>
 
-<p><b>Follow the tutorials in numerical order.</b></p>
+| Step | Documentation | Description |
+|---|---|---|
+| 01 | [Prerequisites](docs/01-prerequisites.md) | Prepare your Mac. |
+| 02 | [Install UTM](docs/02-install-utm.md) | Install virtualization software. |
+| 03 | [Install Kali Linux](docs/03-install-kali-linux.md) | Create the Kali VM. |
+| 04 | [Install Ubuntu Server](docs/04-install-ubuntu-server.md) | Create the Ubuntu VM. |
+| 05 | [Network Configuration](docs/05-network-configuration.md) | Configure virtual networking. |
+| 06 | [Connectivity Testing](docs/06-connectivity-testing.md) | Test communication. |
+| 07 | [Troubleshooting](docs/07-troubleshooting.md) | Diagnose common problems. |
 
-<table>
-  <thead>
-    <tr>
-      <th>Step</th>
-      <th align="left">Documentation</th>
-      <th align="left">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>01</td><td><a href="docs/01-prerequisites.md">Prerequisites</a></td><td>Prepare your Mac.</td></tr>
-    <tr><td>02</td><td><a href="docs/02-install-utm.md">Install UTM</a></td><td>Set up virtualization.</td></tr>
-    <tr><td>03</td><td><a href="docs/03-install-kali-linux.md">Install Kali Linux</a></td><td>Create the Kali VM.</td></tr>
-    <tr><td>04</td><td><a href="docs/04-install-ubuntu-server.md">Install Ubuntu Server</a></td><td>Create the Ubuntu VM.</td></tr>
-    <tr><td>05</td><td><a href="docs/05-network-configuration.md">Network Configuration</a></td><td>Configure virtual networking.</td></tr>
-    <tr><td>06</td><td><a href="docs/06-connectivity-testing.md">Connectivity Testing</a></td><td>Test communication.</td></tr>
-    <tr><td>07</td><td><a href="docs/07-troubleshooting.md">Troubleshooting</a></td><td>Resolve common problems.</td></tr>
-  </tbody>
-</table>
+<blockquote>
+<b>Documentation note:</b> Make sure these filenames and paths exist in your repository. GitHub links are case-sensitive.
+</blockquote>
 
 <hr>
 
 <h2 id="networking">🌐 Networking Overview</h2>
 
-<p>The main objective of this project is to establish communication between Kali Linux and Ubuntu Server.</p>
+<p>The goal is to connect Kali Linux and Ubuntu Server through a compatible virtual network.</p>
 
-<p><b>Both virtual machines must:</b></p>
+<p>For communication to work, both virtual machines must:</p>
 
 <ul>
-  <li>Be connected to the same compatible virtual network.</li>
-  <li>Have correctly configured network interfaces.</li>
+  <li>Use compatible virtual network adapters.</li>
+  <li>Be attached to the same reachable virtual network.</li>
   <li>Have valid IP addresses.</li>
   <li>Use compatible IP subnets for direct IPv4 communication.</li>
-  <li>Permit the network traffic being tested.</li>
+  <li>Permit the traffic being tested through their firewalls.</li>
 </ul>
 
-<h3>Available UTM Network Modes</h3>
+<h3>UTM Networking Modes</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Network Mode</th>
-      <th align="left">Purpose</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td><b>NAT Network</b></td><td>Allows connected VMs to communicate and access the internet.</td></tr>
-    <tr><td><b>Host Only</b></td><td>Allows connected VMs to communicate without internet access.</td></tr>
-    <tr><td><b>Shared Host Network</b></td><td>An alternative networking configuration through supported QEMU setups.</td></tr>
-  </tbody>
-</table>
+| Network Mode | General Purpose |
+|---|---|
+| Emulated VLAN / Shared Network | Allows virtual machines to communicate through a shared virtual network, depending on configuration. |
+| NAT | Provides network access through the host. VM-to-VM communication depends on the selected backend and configuration. |
+| Host-only | Provides an isolated network for host and virtual machine communication, where supported. |
+| Bridged | Connects a VM to the physical network through a supported host interface. |
 
 <blockquote>
-<b>Compatibility Information:</b>
-<ul>
-  <li>UTM's Apple Virtualization NAT Network and Host Only modes require macOS 26 or later.</li>
-  <li>Older supported macOS versions may use the QEMU backend.</li>
-  <li>Both virtual machines must use the same shared network configuration.</li>
-</ul>
+<b>Compatibility:</b> Available networking modes depend on the UTM version, macOS version, virtualization backend, and network configuration. Do not assume that every mode is available in both Apple Virtualization and QEMU.
 </blockquote>
 
-<p>For detailed instructions, see <a href="docs/05-network-configuration.md"><b>Network Configuration</b></a>.</p>
+<p>See the <a href="docs/05-network-configuration.md">Network Configuration Guide</a> for the actual setup used in this lab.</p>
 
 <hr>
 
-<h2>🧪 Connectivity Testing</h2>
+<h2 id="testing">🧪 Connectivity Testing</h2>
 
-<p>After configuring both virtual machines, verify whether they can communicate.</p>
+<p>After configuring the network, verify the actual IP addresses assigned to both machines.</p>
 
-<h3>Step 01 — Check the Kali Linux IP Address</h3>
+<h3>Step 01 — Check Kali Linux</h3>
 
-<p>Open the Kali Linux terminal and execute:</p>
-
-```bash
-ip -br addr
-```
-
-<h3>Step 02 — Check the Ubuntu Server IP Address</h3>
-
-<p>Open the Ubuntu Server terminal and execute:</p>
+<p>Open the Kali terminal:</p>
 
 ```bash
 ip -br addr
 ```
 
-<h3>Step 03 — Test Kali Linux to Ubuntu Server</h3>
+<h3>Step 02 — Check Ubuntu Server</h3>
+
+<p>Open the Ubuntu terminal:</p>
+
+```bash
+ip -br addr
+```
+
+<h3>Step 03 — Test Kali to Ubuntu</h3>
 
 <p>From Kali Linux, run:</p>
 
@@ -280,7 +232,7 @@ ip -br addr
 ping -c 4 <UBUNTU_SERVER_IP>
 ```
 
-<h3>Step 04 — Test Ubuntu Server to Kali Linux</h3>
+<h3>Step 04 — Test Ubuntu to Kali</h3>
 
 <p>From Ubuntu Server, run:</p>
 
@@ -288,93 +240,84 @@ ping -c 4 <UBUNTU_SERVER_IP>
 ping -c 4 <KALI_LINUX_IP>
 ```
 
-<p><b>Replace the placeholders with the actual IP addresses assigned to your virtual machines.</b></p>
+<p>Replace the placeholders with the actual IP addresses shown by your virtual machines.</p>
 
 <h3>Expected Result</h3>
 
-<p>If the network is configured correctly and ICMP traffic is permitted, both machines should receive replies from each other.</p>
-
-<p><b>Example of successful connectivity:</b></p>
+<p>If both systems can communicate and ICMP traffic is permitted, you should receive replies.</p>
 
 ```text
 4 packets transmitted, 4 received, 0% packet loss
 ```
 
-<p><b>A successful ping demonstrates basic network connectivity between the two Linux virtual machines.</b></p>
-
-<p>For additional instructions, see <a href="docs/06-connectivity-testing.md">Connectivity Testing</a>.</p>
+<blockquote>
+<b>Testing note:</b> Successful ping tests demonstrate basic IP connectivity. They do not prove that every network service or application is accessible.
+</blockquote>
 
 <hr>
 
-<h2>📸 Screenshots & Lab Results</h2>
+<h2 id="screenshots">📸 Screenshots & Lab Evidence</h2>
 
-<p>Screenshots will document the actual installation and configuration process.</p>
+<p>This section will contain screenshots captured from the actual laboratory environment as the project is completed.</p>
 
-<pre><code>screenshots/
+<p>Planned screenshot structure:</p>
+
+```text
+screenshots/
 │
 ├── utm/
 │   └── virtual-machine-configuration.png
 │
 ├── kali-linux/
-│   └── kali-installation.png
+│   ├── kali-installation.png
+│   └── kali-ip-configuration.png
 │
 ├── ubuntu-server/
-│   └── ubuntu-installation.png
+│   ├── ubuntu-installation.png
+│   └── ubuntu-ip-configuration.png
 │
 └── network-testing/
-    ├── kali-ip-configuration.png
-    ├── ubuntu-ip-configuration.png
-    └── connectivity-test.png</code></pre>
+    ├── kali-to-ubuntu-ping.png
+    └── ubuntu-to-kali-ping.png
+```
 
-<p><b>All screenshots should be captured from the actual virtual machines used in this project.</b></p>
-
-<p>The final lab results should demonstrate:</p>
+<p>Final evidence should demonstrate:</p>
 
 <ul>
-  <li>Successful Kali Linux installation.</li>
-  <li>Successful Ubuntu Server installation.</li>
-  <li>Correct virtual network configuration.</li>
-  <li>Valid IP addresses on both machines.</li>
+  <li>Successful installation of both operating systems.</li>
+  <li>UTM virtual machine configurations.</li>
+  <li>Actual IP addresses on both machines.</li>
+  <li>Compatible virtual network configuration.</li>
   <li>Successful two-way connectivity testing.</li>
 </ul>
 
+<p><b>Only add screenshots after completing the corresponding steps. Do not present planned results as completed results.</b></p>
+
 <hr>
 
-<h2>🔧 Troubleshooting</h2>
+<h2 id="troubleshooting">🔧 Troubleshooting</h2>
 
-<p>Below are some common problems you may encounter during the lab.</p>
+| Problem | Things to Check |
+|---|---|
+| VM cannot access the internet | Check network adapter and NAT configuration. |
+| VMs cannot communicate | Check whether both VMs use the same reachable virtual network. |
+| Ping fails | Check IP addresses, subnet masks and firewall rules. |
+| No IP address assigned | Check DHCP availability or static configuration. |
+| Installation fails | Verify image architecture and VM settings. |
+| VM boots to a blank screen | Check display configuration and installation media. |
+| SSH connection fails | Check SSH service status and firewall rules. |
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Problem</th>
-      <th align="left">Possible Solution</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>VM cannot access the network</td><td>Verify the UTM network mode and adapter settings.</td></tr>
-    <tr><td>VMs cannot communicate</td><td>Confirm both machines use the same virtual network.</td></tr>
-    <tr><td>Ping fails</td><td>Check IP addresses, subnet configuration, and firewall rules.</td></tr>
-    <tr><td>No IP address assigned</td><td>Verify DHCP availability or configure static addressing.</td></tr>
-    <tr><td>Installation fails</td><td>Verify the ARM64 image and VM configuration.</td></tr>
-    <tr><td>VM boots to a blank screen</td><td>Review UTM display and Kali installation instructions.</td></tr>
-    <tr><td>SSH connection fails</td><td>Check the SSH service and server firewall configuration.</td></tr>
-  </tbody>
-</table>
-
-<p>For more detailed solutions, visit the <a href="docs/07-troubleshooting.md"><b>Troubleshooting Guide</b></a>.</p>
+<p>See the <a href="docs/07-troubleshooting.md">Troubleshooting Guide</a> for detailed solutions.</p>
 
 <hr>
 
 <h2 id="references">📚 Official References & Resources</h2>
 
-<p>This project uses official documentation from the developers of the software used in this lab.</p>
-
-<h3>🖥️ UTM — Virtualization</h3>
+<h3>🖥️ UTM</h3>
 
 <ul>
   <li><a href="https://mac.getutm.app/">UTM Official Website</a></li>
-  <li><a href="https://docs.getutm.app/">UTM Official Documentation</a></li>
+  <li><a href="https://docs.getutm.app/">UTM Documentation</a></li>
   <li><a href="https://docs.getutm.app/settings-apple/devices/network/">UTM Apple Virtualization Networking</a></li>
   <li><a href="https://docs.getutm.app/settings-qemu/devices/network/network/">UTM QEMU Networking</a></li>
 </ul>
@@ -393,55 +336,48 @@ ping -c 4 <KALI_LINUX_IP>
   <li><a href="https://ubuntu.com/">Ubuntu Official Website</a></li>
   <li><a href="https://ubuntu.com/download/server/arm">Ubuntu Server ARM64 Downloads</a></li>
   <li><a href="https://ubuntu.com/server/docs/installation/">Ubuntu Server Installation Guide</a></li>
-  <li><a href="https://ubuntu.com/server/docs/explanation/networking/">Ubuntu Server Networking Documentation</a></li>
+  <li><a href="https://ubuntu.com/server/docs/explanation/networking/">Ubuntu Server Networking</a></li>
   <li><a href="https://netplan.readthedocs.io/en/stable/">Netplan Documentation</a></li>
 </ul>
 
-<blockquote>
-<b>Note:</b> Always consult official documentation for the latest installation procedures, compatibility requirements, and configuration changes.
-</blockquote>
+<hr>
+
+<h2 id="security">🔐 Security & Disclaimer</h2>
+
+<p>This project is intended for educational purposes and authorized laboratory environments.</p>
+
+<ul>
+  <li>Perform experiments only on systems and networks you own or have permission to use.</li>
+  <li>Keep virtual machines updated.</li>
+  <li>Do not expose vulnerable laboratory services to untrusted networks.</li>
+  <li>Never publish passwords, private keys, or other sensitive information in this repository.</li>
+</ul>
+
+<p>This is an independent educational project and is not affiliated with or officially endorsed by Apple, UTM, Kali Linux, or Ubuntu.</p>
 
 <hr>
 
-<h2>🔐 Security & Disclaimer</h2>
+<h2 id="contributions">🤝 Contributions</h2>
 
-<p>This project is intended strictly for educational purposes and authorized laboratory environments.</p>
-
-<p>All networking exercises should be performed on virtual machines and networks that you own or have permission to use.</p>
-
-<p>Kali Linux is included for learning networking and cybersecurity fundamentals in a controlled environment.</p>
-
-<p>This repository is an independent educational project and is not affiliated with or officially endorsed by Apple, UTM, Kali Linux, or Ubuntu.</p>
-
-<hr>
-
-<h2>🤝 Contributions</h2>
-
-<p>Contributions, suggestions, documentation improvements, and corrections are welcome!</p>
-
-<p><b>If you would like to contribute:</b></p>
+<p>Contributions, suggestions, corrections, and documentation improvements are welcome.</p>
 
 <ol>
   <li>Fork this repository.</li>
-  <li>Create a new branch for your changes.</li>
+  <li>Create a branch for your changes.</li>
   <li>Make your improvements.</li>
   <li>Commit your changes.</li>
   <li>Submit a pull request.</li>
 </ol>
 
-<p>See <a href="CONTRIBUTING.md"><b>CONTRIBUTING.md</b></a> for additional guidelines.</p>
-
 <hr>
 
 <h2>⭐ Support This Project</h2>
 
-<p>If you find this repository helpful:</p>
-
 <ul>
-  <li>⭐ <b>Star the repository.</b></li>
-  <li>🍴 <b>Fork it and experiment with your own virtual lab.</b></li>
-  <li>📢 <b>Share it with other Linux and networking learners.</b></li>
-  <li>🤝 <b>Contribute improvements and documentation.</b></li>
+  <li>⭐ Star the repository.</li>
+  <li>🍴 Fork it and experiment with your own virtual lab.</li>
+  <li>📢 Share it with other Linux and networking learners.</li>
+  <li>🤝 Contribute improvements.</li>
 </ul>
 
 <hr>
