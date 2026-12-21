@@ -1,95 +1,109 @@
-01 — Prerequisites
-Introduction
 
-Before creating the virtual machines, prepare your Apple Silicon Mac and download the required software.
+# 01 — Prerequisites
 
-This project uses ARM64 virtual machines because Apple Silicon processors use the ARM architecture.
+## 🎯 Objective
 
-1. Check Your Mac Architecture
+Before creating the Linux virtual machines, prepare your Apple Silicon Mac and download the required software.
 
-Click:
+This guide covers the requirements for building the macOS Linux Networking Lab.
 
-Apple Menu → About This Mac
+## 💻 1. Host System Requirements
 
-Verify that your processor is an Apple M1, M2, M3, or M4 chip.
+You will need:
 
-You can also check through Terminal:
+| Component | Requirement |
+|---|---|
+| Computer | Apple Silicon Mac |
+| Processor | M1, M2, M3, M4 or compatible newer Apple Silicon |
+| Operating System | Compatible macOS version |
+| RAM | 8 GB minimum recommended |
+| Preferred RAM | 16 GB or more |
+| Free Storage | 40 GB or more recommended |
+| Internet | Required for downloads and updates |
 
-bash
-uname -m
+Actual resource requirements depend on the number of running VMs and their allocated resources.
 
+## 📥 2. Required Software
 
-Expected output:
+Download the following software from official websites.
 
-text
-arm64
+### UTM
 
+UTM is the virtualization application used to run Linux virtual machines on macOS.
 
-If your output is x86_64, this tutorial is not intended for your machine.
+Download: https://mac.getutm.app/
 
-2. Check Available Resources
+### Kali Linux ARM64
 
-Open Terminal and execute:
+Kali Linux will be used for Linux and cybersecurity learning.
 
-bash
-system_profiler SPHardwareDataType
+Download: https://www.kali.org/get-kali/
 
+Choose an ARM64-compatible image.
 
-Check your available storage:
+### Ubuntu Server ARM64
 
-bash
-df -h /
+Ubuntu Server will be used for server administration and networking exercises.
 
+Download: https://ubuntu.com/download/server/arm
 
-Recommended host resources:
+Choose an ARM64-compatible image.
 
-8 GB RAM minimum.
-16 GB RAM preferred.
-At least 40 GB of free storage.
+## 🏗️ 3. Architecture Compatibility
 
-The actual resources required depend on your workload and the number of running VMs.
+Apple Silicon Macs use ARM64 architecture.
 
-3. Download Required Software
+Before downloading operating systems, verify that the selected installation images support ARM64 / AArch64.
 
-Download the following:
+Avoid downloading AMD64 / x86_64 images for this native ARM64 lab.
 
-UTM: https://mac.getutm.app/
-Kali Linux: https://www.kali.org/get-kali/
-Ubuntu Server ARM64: https://ubuntu.com/download/server/arm
+## 💾 4. Storage Preparation
 
-Select ARM64 or AArch64 images.
+Create a folder on your Mac to organize the downloaded files.
 
-Do not select AMD64 or x86_64 images for this ARM64 virtualization lab.
+Suggested structure:
 
-4. Prepare Your Downloads
+```text
+Linux-Networking-Lab/
+│
+├── Downloads/
+│   ├── kali-linux/
+│   └── ubuntu-server/
+│
+└── Screenshots/
+    ├── utm/
+    ├── kali-linux/
+    ├── ubuntu-server/
+    └── network-testing/
+```
 
-Create a folder on your Mac:
+Make sure sufficient free storage is available before creating virtual machines.
 
-bash
-mkdir -p ~/Virtual-Lab/ISO
+## 🔐 5. Security Preparation
 
+- Download software only from official websites.
+- Verify downloaded images using official checksums where available.
+- Never share passwords or private keys.
+- Keep your host operating system updated.
+- Use an isolated laboratory network for experiments.
 
-Move the downloaded installation images into this directory.
+## ✅ 6. Prerequisites Checklist
 
-Your directory should look similar to:
+Before proceeding, verify that:
 
-text
-Virtual-Lab/
-└── ISO/
-    ├── kali-linux-arm64.iso
-    └── ubuntu-server-arm64.iso
+- [ ] You have an Apple Silicon Mac.
+- [ ] UTM has been downloaded.
+- [ ] Kali Linux ARM64 image has been downloaded.
+- [ ] Ubuntu Server ARM64 image has been downloaded.
+- [ ] You have sufficient free storage.
+- [ ] You have an internet connection.
 
+## ➡️ Next Step
 
-The filenames above are examples. Keep the actual downloaded filenames.
+Once these requirements are satisfied, continue to:
 
-5. Final Checklist
-Apple Silicon Mac verified.
-ARM64 architecture confirmed.
-UTM downloaded.
-Kali Linux ARM64 image downloaded.
-Ubuntu Server ARM64 image downloaded.
-Sufficient memory and storage available.
+[02 — Install UTM](02-install-utm.md)
 
-You are now ready to install UTM and create your virtual machines.
+---
 
-Next: 02 — Install UTM
+**Project:** macOS Linux Networking Lab
