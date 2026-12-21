@@ -1,104 +1,167 @@
-04 — Installing Ubuntu Server on Apple Silicon
-Introduction
 
-Ubuntu Server is a Linux server operating system used for hosting applications, managing services, and learning server administration.
+# 04 — Installing Ubuntu Server on UTM
 
-In this project, Ubuntu Server will act as the second virtual machine.
+## 🎯 Objective
 
-1. Download Ubuntu Server ARM64
+This guide explains how to create and install an Ubuntu Server ARM64 virtual machine using UTM on an Apple Silicon Mac.
 
-Visit:
+Ubuntu Server will act as the second machine in our Linux networking laboratory.
 
-https://ubuntu.com/download/server/arm
+## 📥 1. Download Ubuntu Server
 
-Download the ARM64 server installation ISO.
+1. Visit https://ubuntu.com/download/server/arm
+2. Locate the Ubuntu Server ARM64 download.
+3. Download the installation ISO.
+4. Save it in your Linux lab folder.
 
-2. Create the Ubuntu Virtual Machine
-Open UTM.
-Click the + button.
-Select Virtualize.
-Select Linux.
-Select the Ubuntu Server ARM64 ISO.
-Allocate memory and CPU resources.
-Create a virtual disk.
-Name the VM Ubuntu-Server.
-Save the configuration.
+Important: Choose ARM64 / AArch64 rather than AMD64 / x86_64.
 
-Suggested resources:
+## 🖥️ 2. Create a New Virtual Machine
 
-RAM: 2 GB or more.
-CPU: 2 cores.
-Storage: 15 GB or more.
-3. Install Ubuntu Server
+1. Open UTM.
+2. Click the + button.
+3. Select Virtualize.
+4. Select Linux.
+5. Choose to boot from an ISO image.
+6. Browse and select your Ubuntu Server ARM64 ISO.
+7. Continue to hardware configuration.
 
-Start the VM.
+The exact interface may vary depending on your UTM version.
 
-Follow the Ubuntu installation wizard:
+## ⚙️ 3. Configure Virtual Machine Resources
 
-Select your preferred language.
-Configure keyboard settings.
-Configure network settings.
-Select the storage layout.
-Create a username and password.
-Configure OpenSSH Server if you want remote administration.
-Complete installation.
+Suggested starting configuration:
 
-Reboot after the installation.
+| Component | Suggested Allocation |
+|---|---|
+| Architecture | ARM64 / AArch64 |
+| CPU Cores | 2 |
+| RAM | 2048–4096 MB |
+| Storage | 20 GB |
+| Boot Image | Ubuntu Server ARM64 ISO |
 
-If the VM boots into the installer again, eject the installer ISO from the virtual CD/DVD drive and restart the VM.
+Adjust these resources according to your Mac's available memory and storage.
 
-4. Update Ubuntu Server
+## 💾 4. Configure Storage
 
-Log in and execute:
+1. Create a virtual drive.
+2. Allocate sufficient storage.
+3. Save the virtual machine configuration.
 
-bash
-sudo apt update
+## 🌐 5. Configure Networking
 
+For initial installation, use a supported network configuration that provides internet access if required.
 
-Install available updates:
+The final shared network configuration will be covered separately:
 
-bash
-sudo apt upgrade -y
-5. Verify Architecture
+[05 — Network Configuration](05-network-configuration.md)
 
-Run:
+Both virtual machines will need to use a compatible and reachable network configuration.
 
-bash
+## 🚀 6. Install Ubuntu Server
+
+1. Start the Ubuntu Server virtual machine.
+2. Wait for the installer to load.
+3. Select your language.
+4. Configure your keyboard layout.
+5. Select the Ubuntu Server installation option.
+6. Configure the network using the available installer options.
+7. Configure storage and review the proposed disk layout.
+8. Set your hostname.
+9. Create your username and password.
+10. Review the installation summary.
+11. Start the installation.
+12. Wait for the installation to finish.
+13. Reboot when prompted.
+
+Follow the installation prompts carefully.
+
+## 🔑 7. First Login
+
+After installation:
+
+1. Start the Ubuntu Server virtual machine.
+2. Log in using the account you created.
+3. Check the operating system information:
+
+```bash
 uname -m
+```
 
+Expected architecture:
 
-Expected output:
-
-text
+```text
 aarch64
-6. Check Network Configuration
+```
+
+Check the Ubuntu release:
+
+```bash
+lsb_release -a
+```
+
+## 🔄 8. Update Ubuntu Server
+
+If internet connectivity is available, execute:
+
+```bash
+sudo apt update
+```
+
+Then:
+
+```bash
+sudo apt upgrade
+```
+
+Review package changes before confirming the upgrade.
+
+## 📡 9. Check Network Interfaces
 
 Run:
 
-bash
+```bash
 ip -br addr
+```
 
+This displays the available network interfaces and their assigned IP addresses.
 
-Identify the active network interface and record its assigned IP address.
+Record the actual IP address for later connectivity testing.
 
-7. Optional: Check SSH Service
+Do not assume the example IP addresses in the main README are already assigned.
 
-If you enabled OpenSSH during installation:
+## 📸 10. Screenshot Evidence
 
-bash
-systemctl status ssh
+Capture screenshots from your actual virtual machine.
 
+Suggested folder:
 
-If SSH was not installed, you can install it:
+```text
+screenshots/
+└── ubuntu-server/
+    ├── ubuntu-vm-configuration.png
+    ├── ubuntu-installation.png
+    └── ubuntu-terminal.png
+```
 
-bash
-sudo apt install openssh-server -y
-Completion Checklist
-Ubuntu Server installed.
-Login successful.
-ARM64 architecture verified.
-System updated.
-Network interface identified.
-SSH configured if required.
+## ✅ 11. Installation Checklist
 
-Next: 05 — Network Configuration
+- [ ] Ubuntu Server ARM64 ISO downloaded.
+- [ ] UTM virtual machine created.
+- [ ] CPU and RAM configured.
+- [ ] Virtual storage created.
+- [ ] Ubuntu Server installation completed.
+- [ ] First login successful.
+- [ ] ARM64 architecture verified.
+- [ ] Network interface checked.
+- [ ] Screenshot evidence captured.
+
+## ➡️ Next Step
+
+Continue to:
+
+[05 — Network Configuration](05-network-configuration.md)
+
+---
+
+**Project:** macOS Linux Networking Lab
